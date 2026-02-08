@@ -1,43 +1,59 @@
 {% extends "base.html" %}
 {% block content %}
-  <div class="flex items-center justify-between mb-4">
-    <h1 class="text-2xl font-bold">Employees</h1>
-    <a class="btn" href="/employees/new">+ New Employee</a>
+
+  <div class="page-head">
+    <div>
+      <h1 class="text-2xl font-bold">Employees</h1>
+      <div class="text-sm opacity-70">Manage employees and basic information.</div>
+    </div>
+    <div class="actions-row">
+      <a class="btn btn-primary" href="/employees/new">+ New Employee</a>
+    </div>
   </div>
 
-  <div class="overflow-x-auto">
-    <table class="table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Full Name</th>
-          <th>Email</th>
-          <th>Job Title</th>
-          <th>Department</th>
-          <th>Hire Date</th>
-          <th class="w-32">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for e in items %}
-        <tr>
-          <td>{{ e.id }}</td>
-          <td>{{ e.full_name }}</td>
-          <td>{{ e.email }}</td>
-          <td>{{ e.job_title }}</td>
-          <td>{{ e.department.name if e.department else "-" }}</td>
-          <td>{{ e.hire_date if e.hire_date else "-" }}</td>
-          <td>
-            <form method="post" action="/employees/{{ e.id }}/delete">
-              <button class="btn danger" type="submit">Delete</button>
-            </form>
-          </td>
-        </tr>
-        {% endfor %}
-        {% if not items %}
-        <tr><td colspan="7" class="opacity-70">No employees yet.</td></tr>
-        {% endif %}
-      </tbody>
-    </table>
+  <div class="card">
+    <div class="overflow-x-auto">
+      <table class="table w-full">
+        <thead>
+          <tr>
+            <th style="width:80px;">ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Job Title</th>
+            <th>Department</th>
+            <th style="width:160px;">Hire Date</th>
+            <th style="width:140px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in items %}
+          <tr>
+            <td>{{ e.id }}</td>
+            <td>{{ e.full_name }}</td>
+            <td>{{ e.email }}</td>
+            <td>{{ e.job_title }}</td>
+            <td>{{ e.department.name if e.department else "-" }}</td>
+            <td>{{ e.hire_date if e.hire_date else "-" }}</td>
+            <td>
+              <form method="post" action="/employees/{{ e.id }}/delete"
+                    data-confirm
+                    data-confirm-variant="danger"
+                    data-confirm-title="Delete employee"
+                    data-confirm-message="Are you sure you want to delete {{ e.full_name }}?"
+                    data-confirm-ok="Delete"
+                    data-confirm-cancel="Cancel">
+                <button class="btn danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+
+          {% if not items %}
+          <tr><td colspan="7" class="opacity-70">No employees yet.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
   </div>
+
 {% endblock %}

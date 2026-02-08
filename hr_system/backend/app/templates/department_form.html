@@ -1,16 +1,24 @@
 {% extends "base.html" %}
 {% block content %}
-  <h1 class="text-2xl font-bold mb-4">New Department</h1>
-
-  <form method="post" class="space-y-4 max-w-lg">
+  <div class="page-head">
     <div>
-      <label class="block text-sm mb-1 opacity-80">Name</label>
-      <input class="input" name="name" placeholder="e.g. Engineering" required />
+      <h1 class="text-2xl font-bold">New Department</h1>
+      <div class="text-sm opacity-70">Create a department to organize employees.</div>
     </div>
+    <span class="badge">MVP</span>
+  </div>
 
-    <div class="flex gap-2">
-      <button class="btn" type="submit">Create</button>
-      <a class="btn ghost" href="/departments">Cancel</a>
-    </div>
-  </form>
+  <div class="card form-card">
+    <form method="post" class="form-grid">
+      <div class="field">
+        <label class="label">Name</label>
+        <input class="input" name="name" placeholder="e.g. Engineering" required />
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-primary" type="submit">Create</button>
+        <a class="btn ghost" href="/departments">Cancel</a>
+      </div>
+    </form>
+  </div>
 {% endblock %}

@@ -29,8 +29,11 @@ app.include_router(router)
 from fastapi.responses import RedirectResponse
 
 @app.get("/dashboard")
-async def dashboard_alias():
-    return RedirectResponse("/", status_code=302)
+async def dashboard(request: Request):
+    if not request.session.get("user_id"):
+        return RedirectResponse("/login", status_code=302)
+    return templates.TemplateResponse("dashboard.html", {"request": request})
+
 
 
 # ✅ NEW: include attendance router
